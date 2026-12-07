@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Modul Tahap 2</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#f2f2f7;--grp:#fff;--fg:#000;--mut:#8e8e93;--sep:rgba(60,60,67,.18);--hi:#e5e5ea;--blue:#007aff;--chev:#c4c4c7}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--grp:#1c1c1e;--fg:#fff;--mut:#8e8e93;--sep:rgba(84,84,88,.6);--hi:#2c2c2e;--blue:#0a84ff;--chev:#5a5a5e}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:680px;margin:0 auto;padding:44px 16px 40px}
+.eyebrow{margin:0 0 2px 4px;color:var(--mut);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+h1{margin:0 0 6px 4px;font-size:2.125rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.sub{margin:0 0 28px 4px;color:var(--mut);font-size:.95rem}
+.label{margin:0 0 7px 20px;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.02em}
+.list{background:var(--grp);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:0 0 0 16px;min-height:68px;color:inherit;text-decoration:none;transition:background .15s}
+.row:active,.row:hover,.row:focus-visible{background:var(--hi);outline:none}
+.ico{width:40px;height:40px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--b),var(--a));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px color-mix(in srgb,var(--a) 35%,transparent)}
+.ico svg{width:24px;height:24px}
+.row:hover .tx b,.row:focus-visible .tx b{color:var(--a)}
+.t{flex:1;display:flex;align-items:center;gap:8px;align-self:stretch;padding:11px 16px 11px 0;min-width:0}
+.row+.row .t{border-top:.5px solid var(--sep)}
+.tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tx b{font-size:1.0625rem;font-weight:400;line-height:1.3}
+.tx small{color:var(--mut);font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{width:8px;height:13px;flex:none;color:var(--chev)}
+.note{margin:8px 20px 0;color:var(--mut);font-size:.8rem;line-height:1.4}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:24px 4px 0;color:var(--mut);font-size:.85rem;justify-content:center}
+#install{display:none;border:0;background:var(--blue);color:#fff;padding:10px 18px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Belajar KFR Interaktif</p>
+  <h1>Modul Tahap 2</h1>
+  <p class="sub">Kedokteran Fisik &amp; Rehabilitasi</p>
+  <p class="label">6 Modul</p>
+  <nav class="list">
+<a class="row" href="modules/tendinopati.html" style="--a:#3b5bdb;--b:#7b93ff"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="4.5" r="2"/><path d="M6.2 6.4 8.4 14M9.9 15.4l7.3-5"/><circle cx="8.6" cy="15.8" r="1.8" fill="#fff"/><circle cx="18.8" cy="9.2" r="1.6"/><path d="M4.5 9.5l2.2 7.5" stroke-width="1.2" stroke-dasharray="1 1.8"/></svg></span><span class="t"><span class="tx"><b>Tendinopati Ekstremitas Atas</b><small>Tendon bahu, siku &amp; pergelangan</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="row" href="modules/terapi-latihan.html" style="--a:#0c8f6a;--b:#3fd49a"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span><span class="t"><span class="tx"><b>Terapi Latihan &amp; Penyakit Kronik</b><small>Peresepan latihan pada penyakit kronik</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="row" href="modules/geriatri.html" style="--a:#d9661f;--b:#f7b250"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4.5" r="2"/><path d="M11 8l-1 6 3 3v4M10 14l-2.5 7M11 9.5l4 1.5"/><path d="M17 10.5V21"/></svg></span><span class="t"><span class="tx"><b>Geriatri KFR</b><small>Rehabilitasi pada lansia</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="row" href="modules/mi-chf.html" style="--a:#d6204a;--b:#ff7a90"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M6 12.5h3l1.3-2.5 2 4.5 1.3-2h3.4" stroke-width="1.6"/></svg></span><span class="t"><span class="tx"><b>MI &amp; CHF</b><small>Rehabilitasi jantung</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="row" href="modules/mtps-dry-needling.html" style="--a:#7030d9;--b:#c08bff"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="15" r="5.5"/><circle cx="9" cy="15" r="1.6" fill="#fff"/><path d="M10.5 13.5 18 6M16.5 3.5l4 4M19.5 4.5l1.5-1.5"/></svg></span><span class="t"><span class="tx"><b>MTPS &amp; Dry Needling</b><small>Myofascial trigger point</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="row" href="modules/osteoporosis.html" style="--a:#0a78b8;--b:#4cc9f0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 6.7a2.4 2.4 0 1 0-3.4 1.7 2.4 2.4 0 1 0 1.7 3.4l5.6 5.6a2.4 2.4 0 1 0 3.4-1.7 2.4 2.4 0 1 0-1.7-3.4z"/><path d="M11 10.5l1 1M13.5 9.5l-.5 2" stroke-width="1.3"/></svg></span><span class="t"><span class="tx"><b>Osteoporosis</b><small>Diagnosis, tata laksana &amp; latihan</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </nav>
+  <p class="note">Progres &amp; catatan tiap modul tersimpan di perangkat ini.</p>
+  <div class="bar"><button id="install">Pasang aplikasi</button><span id="status"></span></div>
+</main>
+<script>
+const st = document.getElementById('status');
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  st.textContent = 'Menyiapkan mode offline…';
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+    .then(() => { st.textContent = '✓ Siap dipakai offline'; })
+    .catch(() => { st.textContent = ''; });
+}
+let deferred;
+const btn = document.getElementById('install');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.style.display = 'inline-block'; });
+btn.onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; btn.style.display = 'none'; };
+</script>
+</body>
+</html>
