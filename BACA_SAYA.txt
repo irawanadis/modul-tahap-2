@@ -1,0 +1,17 @@
+BELAJAR KFR INTERAKTIF - WEBAPP (PWA)
+
+Isi: index.html (menu), folder modules/ (20 modul), manifest, sw.js (mode offline), icons/.
+
+A. Pakai langsung di laptop: ekstrak zip, buka index.html di browser.
+   (Mode offline/pasang aplikasi butuh hosting, lihat B.)
+
+B. Jadikan aplikasi yang bisa dipasang di HP (gratis):
+   1. Buka https://app.netlify.com/drop lalu seret folder hasil ekstrak ke halaman itu.
+      (Alternatif: GitHub Pages / Cloudflare Pages.)
+   2. Buka alamat https yang diberikan di Chrome HP.
+   3. Menu ⋮ > "Tambahkan ke layar utama" / "Instal aplikasi".
+   4. Setelah tulisan "✓ Siap dipakai offline" muncul, aplikasi bisa dipakai tanpa internet.
+   Catatan: alamat situs bisa dibuka siapa saja yang tahu link-nya.
+
+C. Ingin file APK? Buka https://www.pwabuilder.com, masukkan alamat dari langkah B,
+   pilih Android > Generate. Atau pakai zip "android-project" dengan Android Studio.
