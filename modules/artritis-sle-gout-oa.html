@@ -1588,7 +1588,7 @@ function hydrate(root){
   $$('.figbtn',root).forEach(b=>b.onclick=()=>openLB(b));
   $$('.rbtn',root).forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;a.hidden=!a.hidden;b.setAttribute('aria-expanded',String(!a.hidden));b.textContent=a.hidden?tr('Tampilkan jawaban','Show answer'):tr('Sembunyikan jawaban','Hide answer');});
   $$('[data-bm]',root).forEach(b=>b.onclick=()=>{const id=b.dataset.bm;if(ST.bm[id])delete ST.bm[id];else ST.bm[id]=Date.now();save('bm',ST.bm);const on=!!ST.bm[id];b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',bmLabel(on,SEC[id].title));toast(on?tr('Ditambahkan ke bookmark','Added to bookmarks'):tr('Bookmark dihapus','Bookmark removed'));});
-  $$('.vizmount',root).forEach(el=>{const f=VIZ[el.dataset.viz];if(f){el.className='viz';f(el);}});
+  $$('.vizmount',root).forEach(el=>{const f=VIZ[el.dataset.viz];if(f){el.className='viz';f(el);kfr3d(el,el.dataset.viz);}});
   $$('a[href^="http"]',root).forEach(a=>{a.target='_blank';a.rel='noopener';});
 }
 const LB=$('#lightbox');let lbReturn=null;
@@ -1734,6 +1734,8 @@ function viewPrint(){
 }
 /* ---------- VIZ helpers ---------- */
 const VIZ={};
+/* 3D (three.js) untuk visual tertentu; dimuat hanya saat dibuka, tersimpan offline */const K3D=new Set(['qangle']);function kfr3d(el,k){if(!K3D.has(k))return;const go=()=>window.KFR3D&&KFR3D.mount(el,k,LANG==='en');if(window.KFR3D)return go();let s=document.getElementById('kfr3dlib');if(!s){s=document.createElement('script');s.id='kfr3dlib';s.src='vendor/kfr3d.js';document.head.appendChild(s);}s.addEventListener('load',go);}
+
 function vChooser(el,title,sub,items,render){
   el.innerHTML=`<h4>${title}</h4><div class="vsub">${sub}</div><div class="chips" role="group" aria-label="${esc(title)}">${items.map((it,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-i="${i}">${esc(it[0])}</button>`).join('')}</div><div class="vout" aria-live="polite"></div>`;
   const out=$('.vout',el);const pick=i=>{$$('.chip',el).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));out.innerHTML=render(items[i][1],i);};
