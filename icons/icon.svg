@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- Modul Tahap 2: buku terbuka dengan garis denyut di depan matahari senja OSCE KFR -->
+<defs><linearGradient id="b" x2=".35" y2="1"><stop stop-color="#5a2a7c"/><stop offset="1" stop-color="#231033"/></linearGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#ffb45e"/><stop offset=".55" stop-color="#ee5f55"/><stop offset="1" stop-color="#b0337a"/></linearGradient></defs>
+<path fill="url(#b)" d="M0 0h512v512H0z"/><circle cx="256" cy="236" r="150" fill="url(#s)"/>
+<path fill="#fff8ee" d="M256 214c-34-26-82-34-134-30a14 14 0 0 0-13 14v154a14 14 0 0 0 15 14c48-3 94 5 132 30 38-25 84-33 132-30a14 14 0 0 0 15-14V198a14 14 0 0 0-13-14c-52-4-100 4-134 30z"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M256 218v172" stroke="#4a2266" stroke-width="12"/><path d="M146 284h38l20-40 28 74 20-34h28l22-44 26 76 18-32h24" stroke="#23a192" stroke-width="16"/></g></svg>

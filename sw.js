@@ -1,10 +1,14 @@
 // Cache-first service worker: all modules are cached at install so the app works offline.
 const PREFIX = 'belajar-kfr-tahap2-';
-const CACHE = PREFIX + 'v7'; // naikkan angka ini setiap kali ada file yang berubah
+const CACHE = PREFIX + 'v8'; // naikkan angka ini setiap kali ada file yang berubah
 const FILES = [
   "./",
   "index.html",
   "manifest.webmanifest",
+  "theme.css",
+  "theme.js",
+  "fonts/schibsted-grotesk.woff2",
+  "fonts/inter.woff2",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "modules/tendinopati.html",
