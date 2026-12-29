@@ -3,94 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Modul Tahap 2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{--bg:#f2f2f7;--grp:#fff;--fg:#000;--mut:#8e8e93;--sep:rgba(60,60,67,.18);--hi:#e5e5ea;--blue:#007aff;--chev:#c4c4c7}
-@media (prefers-color-scheme:dark){:root{--bg:#000;--grp:#1c1c1e;--fg:#fff;--mut:#8e8e93;--sep:rgba(84,84,88,.6);--hi:#2c2c2e;--blue:#0a84ff;--chev:#5a5a5e}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--fg);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-main{max-width:680px;margin:0 auto;padding:44px 16px 40px}
-.eyebrow{margin:0 0 2px 4px;color:var(--mut);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-h1{margin:0 0 6px 4px;font-size:2.125rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
-.sub{margin:0 0 28px 4px;color:var(--mut);font-size:.95rem}
-.label{margin:0 0 7px 20px;font-weight:400;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.02em}
-.list+.label{margin-top:26px}
-.list{background:var(--grp);border-radius:12px;overflow:hidden}
-.row{display:flex;align-items:center;gap:14px;padding:0 0 0 16px;min-height:68px;color:inherit;text-decoration:none;transition:background .15s}
-.row:active,.row:hover,.row:focus-visible{background:var(--hi);outline:none}
-.ico{width:40px;height:40px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--b),var(--a));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px color-mix(in srgb,var(--a) 35%,transparent)}
-.ico svg{width:24px;height:24px}
-.row:hover .tx b,.row:focus-visible .tx b{color:var(--a)}
-.t{flex:1;display:flex;align-items:center;gap:8px;align-self:stretch;padding:11px 16px 11px 0;min-width:0}
-.row+.row .t{border-top:.5px solid var(--sep)}
-.tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tx b{font-size:1.0625rem;font-weight:400;line-height:1.3}
-.tx small{color:var(--mut);font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.go{width:8px;height:13px;flex:none;color:var(--chev)}
-.note{margin:8px 20px 0;color:var(--mut);font-size:.8rem;line-height:1.4}
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:24px 4px 0;color:var(--mut);font-size:.85rem;justify-content:center}
-#install{display:none;border:0;background:var(--blue);color:#fff;padding:10px 18px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;font-size:16px;line-height:1.45;letter-spacing:-.008em;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.nav{position:fixed;inset:0 0 auto;z-index:10;padding-top:env(safe-area-inset-top)}
+.nav:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:var(--c-header);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:.5px solid var(--c-border);transition:opacity .2s}
+.nav .wrap{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;height:56px}
+.nav b{text-align:center;font-size:17px;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.scrolled .nav:before{opacity:1}.scrolled .nav b{opacity:1;transform:none}
+#theme{grid-column:3;display:grid;place-items:center;width:40px;height:40px;padding:0;border:.5px solid #ffffff33;border-radius:50%;background:#3a1f4d99;color:#fff;cursor:pointer;transition:transform .15s var(--ios),background .2s,color .2s}
+#theme:active{transform:scale(.9)}
+.scrolled #theme{border-color:var(--glass-line);background:var(--glass);color:var(--c-text);box-shadow:var(--float)}
+#theme svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] #theme .moon,:root:not([data-theme=dark]) #theme .sun{display:none}
+.band{padding:calc(92px + env(safe-area-inset-top)) 0 26px;color:#fff;background:linear-gradient(90deg,#271438d9,#27143894 45%,#27143800 78%),#4a2266 var(--window) 100% 100%/cover no-repeat}
+h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-.035em;line-height:1.08}
+.band p{margin:6px 0 0;color:#ffe3c4;font-size:16px}
+main{display:grid;gap:26px 24px;padding-block:24px 32px}
+.grp h2{display:flex;align-items:baseline;justify-content:space-between;margin:0 6px 10px;font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.grp h2 span{color:var(--c-text-3);font:500 14px var(--font-sans);font-variant-numeric:tabular-nums}
+.list{border-radius:20px;overflow:hidden;background:var(--c-surface)}
+.row{position:relative;display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 16px;color:inherit;text-decoration:none;transition:background .3s}
+.row+.row:before{content:"";position:absolute;top:0;left:70px;right:0;height:1px;background:var(--c-border)}
+.row .tile{width:40px;height:40px;border-radius:10px;transition:transform .2s var(--ios)}
+@media (hover:hover){.row:hover{background:color-mix(in srgb,var(--c-surface) 96%,var(--c-text))}}
+.row:active,.row.busy{background:var(--c-surface-3);transition-duration:0s}
+.row:active .tile{transform:scale(.92)}
+.row:focus-visible{outline-offset:-3px;border-radius:20px}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-size:16.5px;font-weight:600;line-height:1.3}
+.tx small{display:block;margin-top:2px;color:var(--c-text-3);font-size:14px;line-height:1.35}
+.go{flex:none;width:8px;height:13px;fill:none;stroke:var(--c-text-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.row.busy .go{visibility:hidden}
+.row.busy:after{content:"";position:absolute;right:12px;width:18px;height:18px;border:2px solid var(--c-border-strong);border-top-color:var(--c-primary);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+footer{padding-bottom:36px;color:var(--c-text-3);font-size:14px;text-align:center}
+footer p{margin:0 0 4px}
+#install{display:none;margin:0 auto 18px;min-height:44px;padding:8px 22px;border:0;border-radius:999px;background:var(--cta);color:var(--on-cta);font:600 16px var(--font-sans);cursor:pointer;transition:transform .15s var(--ios),background .15s}
+#install:hover{background:var(--cta-hover)}#install:active{transform:scale(.96)}
+@media (max-width:859px){.band{background-position:0 0,86% 100%}}
+@media (min-width:860px){
+ .band{padding-block:112px 34px}h1{font-size:52px}
+ main{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;align-items:start;padding-block:32px 40px}
+ .msk{grid-row:1/3}.jantung,.paru,.ujian{grid-column:2}.latihan{grid-column:1;grid-row:3}.ujian{grid-row:3}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:0s!important}.row.busy:after{animation-duration:2.4s}}
 </style>
 </head>
 <body>
-<main>
-  <p class="eyebrow">Belajar KFR Interaktif</p>
+<div class="nav"><div class="wrap"><i></i><b aria-hidden="true">Modul Tahap 2</b>
+  <button id="theme" type="button" aria-label="Mode gelap" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg></button></div></div>
+<header class="band"><div class="wrap">
   <h1>Modul Tahap 2</h1>
-  <p class="sub">Kedokteran Fisik &amp; Rehabilitasi · 20 modul</p>
-  <h2 class="label">Muskuloskeletal &amp; Reumatologi · 8</h2>
-  <nav class="list" aria-label="Muskuloskeletal &amp; Reumatologi">
-<a class="row" href="modules/tendinopati.html" style="--a:#3b5bdb;--b:#7b93ff"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="4.5" r="2"/><path d="M6.2 6.4 8.4 14M9.9 15.4l7.3-5"/><circle cx="8.6" cy="15.8" r="1.8" fill="#fff"/><circle cx="18.8" cy="9.2" r="1.6"/><path d="M4.5 9.5l2.2 7.5" stroke-width="1.2" stroke-dasharray="1 1.8"/></svg></span><span class="t"><span class="tx"><b>Tendinopati Ekstremitas Atas</b><small>Tendon bahu, siku &amp; pergelangan</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/tendinopati-bawah.html" style="--a:#4a4fc4;--b:#9d9bff"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v7l-1 6v3h9.5c.8 0 1-.8.5-1.5-.8-1-2.5-1.7-4-2L13 10V3"/><path d="M8 19v2M17 19v2"/></svg></span><span class="t"><span class="tx"><b>Tendinopati Ekstremitas Bawah</b><small>Tendon panggul, lutut &amp; tumit</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/mtps-dry-needling.html" style="--a:#7030d9;--b:#c08bff"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="15" r="5.5"/><circle cx="9" cy="15" r="1.6" fill="#fff"/><path d="M10.5 13.5 18 6M16.5 3.5l4 4M19.5 4.5l1.5-1.5"/></svg></span><span class="t"><span class="tx"><b>MTPS &amp; Dry Needling</b><small>Myofascial trigger point</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/osteoarthritis.html" style="--a:#b4541a;--b:#f39a5b"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4c0 2-2 2-2 4h12c0-2-2-2-2-4V3"/><path d="M6 14h12c0 2-2 2-2 4v3M6 14c0 2 2 2 2 4v3"/></svg></span><span class="t"><span class="tx"><b>Osteoartritis</b><small>Rehabilitasi OA</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/rheumatoid-arthritis.html" style="--a:#c2255c;--b:#f783ac"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13V7a1.4 1.4 0 0 1 2.8 0v4V4.8a1.4 1.4 0 0 1 2.8 0V11 5.8a1.4 1.4 0 0 1 2.8 0V12 8.5a1.4 1.4 0 0 1 2.8 0V15c0 3.5-2.4 6-5.8 6-3 0-4.4-1.5-5.8-4l-2-3.4c-.6-1.200.9-2.200 1.900-1z"/></svg></span><span class="t"><span class="tx"><b>Artritis Reumatoid</b><small>Rehabilitasi rheumatoid arthritis</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/ankylosing-spondylitis.html" style="--a:#5f3dc4;--b:#a68cff"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.500" y="2.500" width="7" height="4" rx="1.300"/><rect x="8.500" y="10" width="7" height="4" rx="1.300"/><rect x="8.500" y="17.500" width="7" height="4" rx="1.300"/><path d="M12 6.500V10M12 14v3.500M8.500 12H5M15.500 12H19"/></svg></span><span class="t"><span class="tx"><b>Ankylosing Spondylitis</b><small>Spondiloartritis &amp; tulang belakang</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/artritis-sle-gout-oa.html" style="--a:#a61e4d;--b:#ff8787"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.500"/><circle cx="6.500" cy="16" r="3.500"/><circle cx="17.500" cy="16" r="3.500"/></svg></span><span class="t"><span class="tx"><b>Artritis: SLE, Gout &amp; OA</b><small>Perbandingan tiga artritis</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/osteoporosis.html" style="--a:#0a78b8;--b:#4cc9f0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 6.7a2.4 2.4 0 1 0-3.4 1.7 2.4 2.4 0 1 0 1.7 3.4l5.6 5.6a2.4 2.4 0 1 0 3.4-1.7 2.4 2.4 0 1 0-1.7-3.4z"/><path d="M11 10.5l1 1M13.5 9.5l-.5 2" stroke-width="1.3"/></svg></span><span class="t"><span class="tx"><b>Osteoporosis</b><small>Diagnosis, tata laksana &amp; latihan</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-  </nav>
-  <h2 class="label">Jantung · 4</h2>
-  <nav class="list" aria-label="Jantung">
-<a class="row" href="modules/mi-chf.html" style="--a:#d6204a;--b:#ff7a90"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M6 12.5h3l1.3-2.5 2 4.5 1.3-2h3.4" stroke-width="1.6"/></svg></span><span class="t"><span class="tx"><b>MI &amp; CHF</b><small>Rehabilitasi jantung</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/revaskularisasi-jantung.html" style="--a:#b7791f;--b:#f6c344"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M7.5 12c2-3.5 6.5-4 9-1.5" stroke-width="1.6"/><circle cx="7.5" cy="12" r="1.2" fill="#fff"/><circle cx="16.5" cy="10.5" r="1.2" fill="#fff"/></svg></span><span class="t"><span class="tx"><b>Revaskularisasi Jantung</b><small>Rehabilitasi pra &amp; pasca-PCI/CABG</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/pjb-katup-jantung.html" style="--a:#c92a2a;--b:#ff9d76"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M12 7.500V20M8 12l4 2 4-2" stroke-width="1.600"/></svg></span><span class="t"><span class="tx"><b>PJB &amp; Katup Jantung</b><small>Penyakit jantung bawaan &amp; katup</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/rangkuman-jantung.html" style="--a:#9c1c4b;--b:#f06595"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M9 11.500h6M9 14.500h6" stroke-width="1.600"/></svg></span><span class="t"><span class="tx"><b>Rangkuman Jantung</b><small>Rangkuman rehabilitasi jantung</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-  </nav>
-  <h2 class="label">Paru &amp; Perawatan Kritis · 4</h2>
-  <nav class="list" aria-label="Paru &amp; Perawatan Kritis">
-<a class="row" href="modules/paru-restriktif.html" style="--a:#0d8a8a;--b:#5ad6d0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8m0 0-3 2.5m3-2.5 3 2.5"/><path d="M8.5 7C5.5 8 3.5 13 3.5 17.5c0 2 1 3 2.6 3 2.2 0 2.9-1.6 2.9-3.8V8.6c0-1-.2-1.6-.5-1.6z"/><path d="M15.5 7c3 1 5 6 5 10.5 0 2-1 3-2.6 3-2.2 0-2.9-1.6-2.9-3.8V8.6c0-1 .2-1.6.5-1.6z"/></svg></span><span class="t"><span class="tx"><b>Gangguan Paru Restriktif</b><small>Rehabilitasi paru restriktif</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/ppok-inhalasi.html" style="--a:#1971c2;--b:#66c5ff"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h6v8H8z"/><path d="M6.500 11h9v4H20v5H6.500z"/><path d="M10 6h2"/></svg></span><span class="t"><span class="tx"><b>PPOK &amp; Terapi Inhalasi</b><small>Rehabilitasi paru &amp; teknik inhaler</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/gagal-napas.html" style="--a:#0b7285;--b:#4fd1e0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8m0 0-3 2.5m3-2.5 3 2.5"/><path d="M8.5 7C5.5 8 3.5 13 3.5 17.5c0 2 1 3 2.6 3 2.2 0 2.9-1.6 2.9-3.8V8.6c0-1-.2-1.6-.5-1.6z"/><path d="M15.5 7c3 1 5 6 5 10.5 0 2-1 3-2.6 3-2.2 0-2.9-1.6-2.9-3.8V8.6c0-1 .2-1.6.5-1.6z"/></svg></span><span class="t"><span class="tx"><b>Rehabilitasi Gagal Napas</b><small>Ventilasi, weaning &amp; mobilisasi</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/rehabilitasi-icu.html" style="--a:#2b6a4d;--b:#69d3a0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6v13M3 16h18v3M21 16v-2.500a3 3 0 0 0-3-3H10V16"/><circle cx="6.500" cy="12.500" r="1.700"/><path d="M12 6h2.500l1-2.500 1.500 4 1-1.500H21" stroke-width="1.500"/></svg></span><span class="t"><span class="tx"><b>Rehabilitasi Medik di ICU</b><small>Mobilisasi dini pasien kritis</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-  </nav>
-  <h2 class="label">Latihan, Lansia &amp; Kerja · 3</h2>
-  <nav class="list" aria-label="Latihan, Lansia &amp; Kerja">
-<a class="row" href="modules/terapi-latihan.html" style="--a:#0c8f6a;--b:#3fd49a"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span><span class="t"><span class="tx"><b>Terapi Latihan &amp; Penyakit Kronik</b><small>Peresepan latihan pada penyakit kronik</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/geriatri.html" style="--a:#d9661f;--b:#f7b250"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4.5" r="2"/><path d="M11 8l-1 6 3 3v4M10 14l-2.5 7M11 9.5l4 1.5"/><path d="M17 10.5V21"/></svg></span><span class="t"><span class="tx"><b>Geriatri KFR</b><small>Rehabilitasi pada lansia</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="row" href="modules/return-to-work.html" style="--a:#7a5c1e;--b:#e0b04c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8M3 13h18M12 12v2.500"/></svg></span><span class="t"><span class="tx"><b>Return to Work</b><small>Rehabilitasi kembali bekerja</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-  </nav>
-  <h2 class="label">Persiapan Ujian · 1</h2>
-  <nav class="list" aria-label="Persiapan Ujian">
-<a class="row" href="modules/pretest-tahap-2.html" style="--a:#364fc7;--b:#74c0fc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.500 11l1.500 1.500 2.500-3M8.500 16.500h7M15 11h.5"/></svg></span><span class="t"><span class="tx"><b>Pre-Test Tahap 2</b><small>Bahan belajar pre-test</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-  </nav>
-  <p class="note">Progres &amp; catatan tiap modul tersimpan di perangkat ini.</p>
-  <div class="bar"><button id="install">Pasang aplikasi</button><span id="status"></span></div>
+  <p>Kedokteran Fisik &amp; Rehabilitasi · 20 modul</p>
+</div></header>
+<main class="wrap">
+  <section class="grp msk" aria-labelledby="g-msk">
+    <h2 id="g-msk">Muskuloskeletal &amp; Reumatologi <span>8</span></h2>
+    <div class="list">
+      <a class="row" href="modules/tendinopati.html"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1"/><path d="M15 14a5 5 0 0 0-7.584 2"/><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15"/></svg></span><span class="tx"><b>Tendinopati Ekstremitas Atas</b><small>Tendon bahu, siku &amp; pergelangan</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/tendinopati-bawah.html"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 17l5 1l.75 -1.5"/><path d="M15 21v-4l-4 -3l1 -6"/><path d="M7 12v-3l5 -1l3 3l3 1"/></svg></span><span class="tx"><b>Tendinopati Ekstremitas Bawah</b><small>Tendon panggul, lutut &amp; tumit</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/mtps-dry-needling.html"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 3l4 4"/><path d="M19 5l-4.5 4.5"/><path d="M11.5 6.5l6 6"/><path d="M16.5 11.5l-6.5 6.5h-4v-4l6.5 -6.5"/><path d="M7.5 12.5l1.5 1.5"/><path d="M10.5 9.5l1.5 1.5"/><path d="M3 21l3 -3"/></svg></span><span class="tx"><b>MTPS &amp; Dry Needling</b><small>Myofascial trigger point</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/osteoarthritis.html"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v4.500c0 2-2.500 2.200-2.500 4.500a2.750 2.750 0 0 0 5.500.500a2.750 2.750 0 0 0 5.500-.500c0-2.300-2.500-2.500-2.500-4.500V3"/><path d="M6.500 17h11M6.500 17c0 2 2 2 2 4M17.500 17c0 2-2 2-2 4"/></svg></span><span class="tx"><b>Osteoartritis</b><small>Rehabilitasi OA</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/rheumatoid-arthritis.html"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5"/><path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></svg></span><span class="tx"><b>Artritis Reumatoid</b><small>Rehabilitasi rheumatoid arthritis</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/ankylosing-spondylitis.html"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8.500" y="2.500" width="7" height="4" rx="1.300"/><rect x="8.500" y="10" width="7" height="4" rx="1.300"/><rect x="8.500" y="17.500" width="7" height="4" rx="1.300"/><path d="M12 6.500V10M12 14v3.500M8.500 12H5M15.500 12H19"/></svg></span><span class="tx"><b>Ankylosing Spondylitis</b><small>Spondiloartritis &amp; tulang belakang</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/artritis-sle-gout-oa.html"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.500"/><circle cx="6.500" cy="16" r="3.500"/><circle cx="17.500" cy="16" r="3.500"/></svg></span><span class="tx"><b>Artritis: SLE, Gout &amp; OA</b><small>Perbandingan tiga artritis</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/osteoporosis.html"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4.5a1 1 0 0 1 5 0 .5.5 0 0 0 .5.5 1 1 0 0 1 0 5c-.81 0-1.8-.7-2.5 0l-1.958 1.957a.15.15 0 0 1-.252-.072l-.493-2.07a.15.15 0 0 0-.111-.112l-2.072-.494a.15.15 0 0 1-.072-.252L14 7c.7-.7 0-1.69 0-2.5"/><path d="m16 20-1-2"/><path d="m20 16-2-1"/><path d="m4 8 2 1"/><path d="m8 4 1 2"/><path d="M9.698 14.19a.15.15 0 0 0 .112.112l2.074.489a.15.15 0 0 1 .072.252L10 17c-.7.7 0 1.69 0 2.5a1 1 0 0 1-5 0 .495.495 0 0 0-.5-.5 1 1 0 0 1 0-5c.81 0 1.8.7 2.5 0l1.956-1.957a.15.15 0 0 1 .252.072z"/></svg></span><span class="tx"><b>Osteoporosis</b><small>Diagnosis, tata laksana &amp; latihan</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+    </div>
+  </section>
+  <section class="grp jantung" aria-labelledby="g-jantung">
+    <h2 id="g-jantung">Jantung <span>4</span></h2>
+    <div class="list">
+      <a class="row" href="modules/mi-chf.html"><span class="tile jantung" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572"/><path d="M3 13h2l2 3l2 -6l1 3h3"/></svg></span><span class="tx"><b>MI &amp; CHF</b><small>Rehabilitasi jantung</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/revaskularisasi-jantung.html"><span class="tile jantung" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053"/><path d="M16 19h6"/><path d="M19 16v6"/></svg></span><span class="tx"><b>Revaskularisasi Jantung</b><small>Rehabilitasi pra &amp; pasca-PCI/CABG</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/pjb-katup-jantung.html"><span class="tile jantung" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/><path d="M12 6l-2 4l4 3l-2 4v3"/></svg></span><span class="tx"><b>PJB &amp; Katup Jantung</b><small>Penyakit jantung bawaan &amp; katup</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/rangkuman-jantung.html"><span class="tile jantung" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2"/><path d="M11.993 16.75l2.747 -2.815a1.9 1.9 0 0 0 0 -2.632a1.775 1.775 0 0 0 -2.56 0l-.183 .188l-.183 -.189a1.775 1.775 0 0 0 -2.56 0a1.899 1.899 0 0 0 0 2.632l2.738 2.825l.001 -.009"/></svg></span><span class="tx"><b>Rangkuman Jantung</b><small>Rangkuman rehabilitasi jantung</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+    </div>
+  </section>
+  <section class="grp paru" aria-labelledby="g-paru">
+    <h2 id="g-paru">Paru &amp; Perawatan Kritis <span>4</span></h2>
+    <div class="list">
+      <a class="row" href="modules/paru-restriktif.html"><span class="tile paru" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.081 20c1.612 0 2.919 -1.335 2.919 -2.98v-9.763c0 -.694 -.552 -1.257 -1.232 -1.257c-.205 0 -.405 .052 -.584 .15l-.13 .083c-1.46 1.059 -2.432 2.647 -3.404 5.824c-.42 1.37 -.636 2.962 -.648 4.775c-.012 1.675 1.261 3.054 2.877 3.161l.203 .007"/><path d="M17.92 20c-1.613 0 -2.92 -1.335 -2.92 -2.98v-9.763c0 -.694 .552 -1.257 1.233 -1.257c.204 0 .405 .052 .584 .15l.13 .083c1.46 1.059 2.432 2.647 3.405 5.824c.42 1.37 .636 2.962 .648 4.775c.012 1.675 -1.261 3.054 -2.878 3.161l-.202 .007"/><path d="M9 12a3 3 0 0 0 3 -3a3 3 0 0 0 3 3"/><path d="M12 4v5"/></svg></span><span class="tx"><b>Gangguan Paru Restriktif</b><small>Rehabilitasi paru restriktif</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/ppok-inhalasi.html"><span class="tile paru" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24"/><path d="M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24"/><path d="M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24"/></svg></span><span class="tx"><b>PPOK &amp; Terapi Inhalasi</b><small>Rehabilitasi paru &amp; teknik inhaler</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/gagal-napas.html"><span class="tile paru" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -10"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/><path d="M7 10h2l2 3l2 -6l1 3h3"/></svg></span><span class="tx"><b>Rehabilitasi Gagal Napas</b><small>Ventilasi, weaning &amp; mobilisasi</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/rehabilitasi-icu.html"><span class="tile paru" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M6 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 8l2.1 2.8a3 3 0 0 0 2.4 1.2h11.5"/><path d="M10 6h4"/><path d="M12 4v4"/><path d="M12 12v2l-2.5 2.5"/><path d="M14.5 16.5l-2.5 -2.5"/></svg></span><span class="tx"><b>Rehabilitasi Medik di ICU</b><small>Mobilisasi dini pasien kritis</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+    </div>
+  </section>
+  <section class="grp latihan" aria-labelledby="g-latihan">
+    <h2 id="g-latihan">Latihan, Lansia &amp; Kerja <span>3</span></h2>
+    <div class="list">
+      <a class="row" href="modules/terapi-latihan.html"><span class="tile latihan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12h1"/><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2"/><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M9 12h6"/><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2"/><path d="M22 12h-1"/></svg></span><span class="tx"><b>Terapi Latihan &amp; Penyakit Kronik</b><small>Peresepan latihan pada penyakit kronik</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/geriatri.html"><span class="tile latihan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 21l-1 -4l-2 -3v-6"/><path d="M5 14l-1 -3l4 -3l3 2l3 .5"/><path d="M6 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 17l-2 4"/><path d="M16 21v-8.5a1.5 1.5 0 0 1 3 0v.5"/></svg></span><span class="tx"><b>Geriatri KFR</b><small>Rehabilitasi pada lansia</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+      <a class="row" href="modules/return-to-work.html"><span class="tile latihan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/><path d="M12 12l0 .01"/><path d="M3 13a20 20 0 0 0 18 0"/></svg></span><span class="tx"><b>Return to Work</b><small>Rehabilitasi kembali bekerja</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+    </div>
+  </section>
+  <section class="grp ujian" aria-labelledby="g-ujian">
+    <h2 id="g-ujian">Persiapan Ujian <span>1</span></h2>
+    <div class="list">
+      <a class="row" href="modules/pretest-tahap-2.html"><span class="tile ujian" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2"/><path d="M9 14l2 2l4 -4"/></svg></span><span class="tx"><b>Pre-Test Tahap 2</b><small>Bahan belajar pre-test</small></span><svg class="go" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></a>
+    </div>
+  </section>
 </main>
+<footer class="wrap">
+  <button id="install" type="button">Pasang aplikasi</button>
+  <p id="status" role="status"></p>
+  <p>Progres &amp; catatan tiap modul tersimpan di perangkat ini.</p>
+</footer>
 <script>
+const root = document.documentElement, themeBtn = document.getElementById('theme');
+const syncTheme = () => themeBtn.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+themeBtn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; syncTheme(); };
+syncTheme();
+const onScroll = () => root.classList.toggle('scrolled', scrollY > document.querySelector('.band').offsetHeight - 90);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+// Modul berukuran 2-16 MB: beri tanda memuat bila halaman belum berganti.
+document.querySelector('main').addEventListener('click', e => {
+  const row = e.target.closest('.row');
+  if (row && !e.metaKey && !e.ctrlKey && !e.shiftKey) row.busyTimer = setTimeout(() => row.classList.add('busy'), 200);
+});
+addEventListener('pageshow', () => document.querySelectorAll('.row').forEach(r => { clearTimeout(r.busyTimer); r.classList.remove('busy'); }));
+
 const st = document.getElementById('status');
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   st.textContent = 'Mengunduh semua modul untuk mode offline (±70 MB)…';
   navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
-    .then(() => { st.textContent = '✓ Siap dipakai offline'; })
+    .then(() => { st.textContent = 'Siap dipakai offline'; })
     .catch(() => { st.textContent = ''; });
 }
 let deferred;
