@@ -1,6 +1,6 @@
 // Cache-first service worker: all modules are cached at install so the app works offline.
 const PREFIX = 'belajar-kfr-tahap2-';
-const CACHE = PREFIX + 'v11'; // naikkan angka ini setiap kali ada file yang berubah
+const CACHE = PREFIX + 'v12'; // naikkan angka ini setiap kali ada file yang berubah
 const FILES = [
   "./",
   "index.html",
@@ -31,6 +31,7 @@ const FILES = [
   "modules/geriatri.html",
   "modules/return-to-work.html",
   "modules/pretest-tahap-2.html",
+  "modules/dokumen.html",
   "modules/vendor/kfr3d.js"
 ];
 self.addEventListener('install', e => {
