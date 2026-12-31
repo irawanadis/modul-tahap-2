@@ -1707,7 +1707,7 @@ function viewCases(params){
 const caseWrong=(st,order)=>{const L='ABCDE';const w=order.filter(x=>x!==st.ans);return w.length?`<h4>${tr('Mengapa pilihan lain kurang sesuai','Why the other options fit less well')}</h4><ul>${w.map(x=>`<li><b>${L[order.indexOf(x)]}.</b> ${st.opts[x]} — ${(st.wrong&&st.wrong[x])||tr('Kurang tepat dibanding jawaban terbaik.','Less appropriate than the best answer.')}</li>`).join('')}</ul>`:'';};
 function runCase(c){
   const S={i:0,score:0};
-  VIEW.innerHTML=`<p class="kicker"><a href="#/">⌂ Home</a> · <a href="#/case">← Semua kasus</a></p><h1>${c.title}</h1><span class="illus">${ILLUS}</span><div class="card" style="margin-top:12px"><p>${c.intro}</p></div><div id="steps"></div>`;
+  VIEW.innerHTML=`<p class="kicker"><a href="#/">⌂ Home</a> · <a href="#/case">← ${tr('Semua kasus','All cases')}</a></p><h1>${c.title}</h1><span class="illus">${ILLUS}</span><div class="card" style="margin-top:12px"><p>${c.intro}</p></div><div id="steps"></div>`;
   const host=$('#steps');
   function step(){
     if(S.i>=c.steps.length){host.insertAdjacentHTML('beforeend',`<div class="card"><h2>${tr('Kasus selesai','Case complete')}</h2><p>${tr(`${S.score} dari ${c.steps.length} keputusan tepat.`,`${S.score} of ${c.steps.length} decisions correct.`)}</p><div class="btnrow"><a class="btn" href="#/case">${tr('Kasus lain','Other cases')}</a><button class="btn ghost" id="cAgain">${tr('Ulangi kasus ini','Repeat this case')}</button></div></div>`);$('#cAgain').onclick=()=>runCase(c);return;}

@@ -1,4 +1,4 @@
-// Dimuat di <head> index.html dan semua modul: satu tema untuk semua halaman, tab bar, dan arah transisi.
+// Dimuat di <head> index.html dan semua modul: satu tema dan satu bahasa untuk semua halaman, tab bar, dan arah transisi.
 (() => {
   const root = document.documentElement, key = document.currentScript.dataset.key, inModule = location.pathname.includes('/modules/');
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -15,6 +15,25 @@
     .observe(root, { attributeFilter: ['data-theme'] });
   sys.addEventListener('change', apply);
   addEventListener('pageshow', e => { if (e.persisted) apply(); });
+
+  // Bahasa: pilihan terakhir (ID/EN) berlaku di semua halaman. Modul membaca kunci bahasanya sendiri saat mulai.
+  const lang = get('kfr-lang');
+  if (lang && key) set(key + 'lang', JSON.stringify(lang));
+  if (lang && !key) root.lang = lang;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-lang],[data-set],#bLang');
+    if (b) set('kfr-lang', b.dataset.lang || b.dataset.set || (root.lang === 'en' ? 'id' : 'en'));
+  }, true);
+  addEventListener('pageshow', e => { if (e.persisted && get('kfr-lang') && get('kfr-lang') !== root.lang) location.reload(); });
+
+  // Menu dan Dokumen: tombol ID/EN dan judul tab.
+  if (!key) document.addEventListener('DOMContentLoaded', () => {
+    const btns = document.querySelectorAll('[data-lang]'), title = document.querySelector('title[data-en]'), id = document.title;
+    if (!btns.length) return;
+    const show = l => { root.lang = l; document.title = l === 'en' ? title.dataset.en : id; btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l)); };
+    btns.forEach(b => b.addEventListener('click', () => show(b.dataset.lang)));
+    show(root.lang);
+  });
 
   // Transisi antarhalaman: ikon baris di menu berubah menjadi ikon di bilah modul.
   const tag = url => {
