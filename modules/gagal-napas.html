@@ -1799,7 +1799,7 @@ const fNum=(k,l,ph,v)=>`<label>${l}<input data-k="${k}" inputmode="decimal" plac
 const fSel=(k,l,o)=>`<label>${l}<select data-k="${k}">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>`;
 const steps=a=>`<ol class="vcalc">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 const note=t=>`<p class="muted">${t}</p>`;
-const REFS=r=>!r||!r.length?'':`<details class="vref"><summary>${T('Referensi asli','Original references')}</summary><ol>${r.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+const REFS=r=>!r||!r.length?'':``;
 function vForm(el,title,sub,fields,calc,refs){
   el.innerHTML=`<h4>${title}</h4><div class="vsub">${sub}</div><div class="cgrid">${fields}</div><div class="vout" aria-live="polite"></div>${refs?REFS(refs):''}`;
   const g=k=>{const x=$(`[data-k="${k}"]`,el);return x?x.value:'';};
