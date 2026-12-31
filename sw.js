@@ -1,6 +1,6 @@
 // Cache-first service worker: all modules are cached at install so the app works offline.
 const PREFIX = 'belajar-kfr-tahap2-';
-const CACHE = PREFIX + 'v12'; // naikkan angka ini setiap kali ada file yang berubah
+const CACHE = PREFIX + 'v13'; // naikkan angka ini setiap kali ada file yang berubah
 const FILES = [
   "./",
   "index.html",

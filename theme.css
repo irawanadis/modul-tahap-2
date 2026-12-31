@@ -66,6 +66,9 @@ h1,.shd h2,.sechead h2,.sh h2{font-family:var(--display)}
 .ib.txt{border-radius:999px;border:0;background:var(--fill);color:var(--c-primary)}
 .search{border:0;background:var(--fill)}
 /* segmented control */
+html[lang=en] .l-id,html:not([lang=en]) .l-en{display:none!important}
+.toggle.lang{display:flex;flex:none}
+.toggle.lang button{min-width:40px;height:34px;padding:0 9px;border:0;background:transparent;font:650 13px/1 var(--font-sans);cursor:pointer}
 :root .seg,.toggle{border:0;border-radius:999px;background:var(--fill);padding:3px}
 :root .segbtn,.toggle button{border-radius:999px;color:var(--c-text-2);transition:background .2s,color .2s}
 :root .seg .segbtn[aria-pressed="true"],.toggle button[aria-pressed="true"]{background:var(--raised);color:var(--c-text);font-weight:650;box-shadow:0 2px 8px #0000001f}
