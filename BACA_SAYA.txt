@@ -1,6 +1,6 @@
 BELAJAR KFR INTERAKTIF - WEBAPP (PWA)
 
-Isi: index.html (menu), folder modules/ (20 modul), theme.css + theme.js + fonts/ (warna, ikon, dan transisi bersama), manifest, sw.js (mode offline), icons/.
+Isi: index.html (menu), folder modules/ (21 modul), theme.css + theme.js + fonts/ (warna, ikon, dan transisi bersama), manifest, sw.js (mode offline), icons/.
 
 A. Pakai langsung di laptop: ekstrak zip, buka index.html di browser.
    (Mode offline/pasang aplikasi butuh hosting, lihat B.)
