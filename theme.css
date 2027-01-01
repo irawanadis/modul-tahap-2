@@ -166,6 +166,120 @@ details.more{border:0;border-radius:14px;background:var(--c-surface-2)}
 details.more>summary{min-height:44px;padding:8px 14px;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--c-primary)}
 details.more[open]>summary{border-color:var(--c-border)}
 @media (max-width:600px){main .tw tr:not(#x){background:transparent}}
+
+/* ---------- HP: huruf lebih kecil, kolom dan jarak lebih rapat ---------- */
+@media (max-width:600px){
+ :root{--fs-xs:11px;--fs-sm:12px;--fs-base:13px;--fs-md:14px;--fs-lg:16px;--fs-xl:17px;--fs-2xl:21px;--fs-3xl:24px;
+  --sp-3:10px;--sp-4:12px;--sp-5:14px;--sp-6:16px;--sp-8:18px;--sp-10:22px;--sp-12:28px;--card-r:16px;--r-xl:18px;--r-lg:15px}
+ :root body{font-size:13px;line-height:1.5}
+ :root h1{font-size:21px}:root .bar h1{font-size:13px}
+ :root :is(.chead,.crumb){margin-bottom:6px}
+ main :is(p,li),#view :is(p,li){line-height:1.5}
+ main p{margin-block:6px 8px}
+ main :is(ul,ol):not(.dia *,.flow,.rf *){margin-block:5px 8px;padding-left:18px}
+ main :is(ol.steps,.vproc ol,ul.pl):not(#x){padding-left:0}
+ main li{margin-block:3px}
+ #view :is(h3,h4),main :is(h3,h4){font-size:14px;margin-block:14px 5px}
+ main h5{font-size:12px}
+ :root :is(.goal,.box,.dia,.nqa,.nqd,.nqx,.ans,.dif,.ex,.card .core,.card .modul,.card .q,.card .peserta):not(#x) :is(p,li),
+ main :is(ul,ol) li:not(#x),main .card :is(.q,.peserta):not(#x){text-align:left}
+ /* tabel: lebih banyak kolom terlihat sekaligus */
+ #view table,main table{min-width:0;font-size:12px;line-height:1.4}
+ #view :is(th,td),main :is(th,td){padding:6px 7px;min-width:62px}
+ #view thead th,main th{font-size:11.5px;letter-spacing:0}
+ #view tbody th{min-width:70px}
+ main table:has(tr>:nth-child(4)):not(#x){font-size:11.5px}
+ main table:has(tr>:nth-child(4)) :is(th,td):not(#x){padding:5px 5px;min-width:54px;hyphens:auto}
+ main table:has(tr>:nth-child(4)) thead th:not(#x){font-size:11px}
+ :root .jt :is(th,td):not(#x){min-width:0}
+ :root .tblwrap,:root .tw,:root .fig,:root figure{margin-block:12px}
+ .tblwrap figcaption{margin-bottom:5px}
+ .tw .tt{padding:7px 10px}
+ :root .fig figcaption,figcaption,figcaption b{font-size:12px}
+ :root .fig figcaption,figcaption{padding:8px 12px;line-height:1.45}
+ /* bagian, kotak, catatan */
+ :root .sec{padding-block:14px 8px}
+ .sechead h2,.sh h2{padding-top:10px;font-size:16px;gap:8px}
+ :root .box{padding:10px 12px 5px;border-radius:14px;margin-block:10px}
+ :root .box>.bh{font-size:12.5px;gap:6px}
+ .box>.bh:before{width:16px;height:16px}
+ .box .bb{padding-block:2px 4px}
+ .goal,.modhead .goal{padding:9px 12px 9px 45px;margin-top:10px}
+ .goal:before{left:10px;top:10px;transform:scale(.85)}
+ :root .navlabel,:root .navgrp,.drawer h3,:root .vgh,:root .nql,.nq .lb2,.goal b{font-size:12px}
+ .toc{padding:8px 12px;margin-block:10px}
+ :root .toc li,.toc li{font-size:13px;margin-bottom:3px}
+ :root .recall{padding:9px 12px;margin-block:9px}
+ details.rc>div{padding:0 12px 9px 42px}
+ :root .nq{padding:12px;margin-block:10px}
+ :root .nqh{font-size:13.5px;gap:8px}
+ :root :is(.nqa,.nqd,.nqx),.nq :is(.ans,.dif,.ex){padding:6px 11px;margin-top:7px}
+ :root .nqe{padding-block:4px;margin-top:5px}
+ :root .nqlinks{padding-top:8px;gap:6px}
+ .nqlinks a,.nq .lrn a{font-size:12px;padding-inline:11px}
+ ol.steps>li,ol.steps li,:root .vproc li{padding-left:32px;margin-block:7px;font-size:13px}
+ ol.steps>li:before,ol.steps li:before,.vproc li:before{width:22px;height:22px;font-size:11.5px;border-radius:7px}
+ /* bagan */
+ .dcards,.dsteps{gap:7px}
+ .dc{padding:8px 11px;font-size:12.5px;line-height:1.42}
+ .dsteps>.dc{padding-left:44px}
+ .dbars{gap:6px}.dbar{font-size:12.5px;gap:8px}
+ .flow{padding:10px!important;gap:6px}
+ .flow .fs{padding:7px 10px;font-size:12.5px;line-height:1.4}
+ /* kuis, kartu, kasus, kalkulator */
+ :root .viz,.qz{padding:12px}
+ .qz .st,:root .qq{font-size:13.5px;line-height:1.45}
+ :root .opt,.op{font-size:13px;line-height:1.4;padding:9px 11px;gap:0 10px;margin-block:5px}
+ :root .opts{gap:5px}
+ :root .calcres{font-size:13.5px;line-height:1.45}
+ :root .calcres,.gt-no,.gt-ok,.gt-warn,.rfout{padding:9px 12px}
+ :root .qi select,:root .cgrid :is(select,input:not([type=checkbox])),:root .vfield :is(input[type=number],select),:root .mocad select{font-size:13px}
+ .fcface{font-size:14.5px;padding:16px 14px}
+ :root .card{padding:13px;margin-bottom:10px}
+ .btn{font-size:13px;padding-inline:15px}
+ .btnrow{gap:7px}
+ .chips select{max-width:100%}
+ :root details.card>summary b{font-size:13px}
+ /* beranda modul dan daftar */
+ .hero{padding:16px 15px;gap:12px}
+ .hero h1{font-size:22px}
+ .hero p,#view .hero p{font-size:13px;line-height:1.45;margin-bottom:12px}
+ .hstat{padding:10px 12px}
+ .ring{width:76px;height:76px}.ring>div{width:60px;height:60px}.ring b{font-size:17px}
+ .tgrid,.tl{gap:8px}
+ :is(.tgrid,.tl) a{padding:8px 10px}
+ :is(.tgrid,.tl) .ic{width:34px;height:34px}
+ :is(.tgrid,.tl) b{font-size:13px}
+ .lists h2{font-size:15px}
+ .ch{font-size:13px;min-height:44px;padding:5px 8px;gap:10px}
+ .ch .n{height:28px}
+ :root .rf{margin-top:16px}
+ :root .rf>summary{min-height:46px;padding:8px 14px;font-size:14px}
+ :root .rf>.rf-i,.rf>h3,.rf>ol{margin-inline:12px}
+ :root .rf>h3{font-size:13.5px;margin-top:12px}
+ :root .rf>ol:not(#x){padding-left:22px;margin-bottom:8px}
+ :root .rf li{padding:8px 0;font-size:12.5px;line-height:1.45}
+ :root .rf :is(.rf-c,.rf-o,.rf-i,.rf-n):not(#x){font-size:12px!important;line-height:1.45}
+ /* menu utama dan Dokumen: :root karena gaya halaman ini dimuat setelah theme.css */
+ :root .band{padding-block:calc(70px + env(safe-area-inset-top)) 18px}
+ :root .band h1{font-size:30px}:root .band p{font-size:13.5px;margin-top:4px}
+ :root .grp h2{font-size:16.5px;margin-bottom:7px}:root .grp h2>span{font-size:12.5px}
+ :root body:has(.band) main{gap:18px;padding-block:16px 24px}
+ :root .list{border-radius:16px}
+ :root .row{min-height:54px;padding:7px 13px;gap:11px}
+ :root .row+.row:before{left:58px}
+ :root .row .tile{width:34px;height:34px;border-radius:9px}
+ :root .tx b{font-size:14px}:root .tx small{font-size:12px;margin-top:1px}
+ :root main>.note{font-size:13px}:root .top .wrap>h1{font-size:17px}:root .all{font-size:13px}
+ :is(.drawer a,.navlinks a,.modlist a,.menu button,.menu a):not(#x){font-size:13px}
+ /* pre-test */
+ main>h2.part{font-size:16.5px;margin:18px 2px 8px}
+ main>.card{padding:12px;border-radius:16px}
+ .card :is(.q,.core,.peserta,.modul){padding:8px 11px;margin-block:7px;font-size:12.5px}
+ .modul li,.core .take,.card.info{font-size:12.5px}
+ main .card>h3{font-size:14px;margin-top:0}
+ main .tw td[data-label]{padding:2px 0;min-width:0}
+}
 }
 
 /* ---------- transisi antarhalaman: dorong dan kembali seperti iOS ---------- */
